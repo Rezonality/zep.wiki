@@ -1,4 +1,4 @@
-`
+```
 --- Mappings ---
 Normal Maps:
 
@@ -615,4 +615,4 @@ Normal Maps:
 -  s : VisualSubstitute
 -  J : JoinLines
 -  C : ChangeLine
-`
+```
