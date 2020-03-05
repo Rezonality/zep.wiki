@@ -1,81 +1,617 @@
-Zep supports some simple vim commands - just enough for a vim user to get around the editor without the frustration of having to use a modeless editor.  Since Zep is designed to be used inside an ImGui layer primarily, it is useful for a game developer who wants to use Vim commands in their in-game editor.
+This is the output from the :map Ex command in Zep:
 
-# Supported Commands (from mode_vim.cpp)
+Normal Maps:
 
-// Command counts
+  <C-p> : QuickSearch
+  f
+    <.> : Find
+  <C-d> : MotionHalfPageForward
+  : : ExMode
+  <C-l> : MotionRightSplit
+  <S-F8> : MotionPreviousMarker
+  <C-,> : QuickSearch
+  ? : ExMode
+  / : ExMode
+  H : PreviousTabWindow
+  L : NextTabWindow
+  <C-i>
+    <C-o> : SwitchToAlternateFile
+  y
+    y : YankLine
+  <Left> : MotionLeft
+  k : MotionUp
+  + : FontBigger
+  - : FontSmaller
+  V : VisualLineMode
+  <D>
+    h : MotionLeft
+    p : PasteAfter
+    <R>
+      j : MotionDown
+      <Right> : MotionRight
+      <Down> : MotionDown
+      l : MotionRight
+      k : MotionUp
+      u : Undo
+      <Up> : MotionUp
+      h : MotionLeft
+      y
+        y : YankLine
+      <Left> : MotionLeft
+      <Backspace> : MotionLeft
+      <C-f> : MotionPageForward
+      <Del> : Delete
+      g
+        E : MotionBackEndWORD
+        e : MotionBackEndWord
+        g : MotionGotoBeginning
+      <PageDown> : MotionPageForward
+      <C-b> : MotionPageBackward
+      F
+        <.> : FindBackwards
+      <PageUp> : MotionPageBackward
+      <C-d> : MotionHalfPageForward
+      e : MotionEndWord
+      <C-u> : MotionHalfPageBackward
+      <Escape> : NormalMode
+      G : MotionGotoLine
+      <C-z> : Undo
+      d
+        <D>
+          w : DeleteWord
+          d : DeleteLine
+        W : DeleteWORD
+        w : DeleteWord
+        i
+          W : DeleteInnerWORD
+          w : DeleteInnerWord
+        a
+          W : DeleteAWORD
+          w : DeleteAWord
+        t
+          <.> : DeleteToChar
+        d : DeleteLine
+        $ : DeleteToLineEnd
+      $ : MotionLineEnd
+      ^ : MotionLineFirstChar
+      w : MotionWord
+      b : MotionBackWord
+      W : MotionWORD
+      B : MotionBackWORD
+      E : MotionEndWORD
+      f
+        <.> : Find
+      ; : FindNext
+      n : MotionNextSearch
+      N : MotionPreviousSearch
+      v : VisualMode
+      V : VisualLineMode
+      Y : YankLine
+      <Return> : MotionNextFirstChar
+      r
+        <.> : Replace
+      i : InsertMode
+      S : SubstituteLine
+      s : Substitute
+      A : AppendToLine
+      a : Append
+      I : InsertAtFirstChar
+      p : PasteAfter
+      P : PasteBefore
+      x : Delete
+      J : JoinLines
+      o : OpenLineBelow
+      O : OpenLineAbove
+      D : DeleteToLineEnd
+      c
+        W : ChangeWORD
+        w : ChangeWord
+        a
+          W : ChangeAWORD
+          w : ChangeAWord
+        i
+          W : ChangeInnerWORD
+          w : ChangeInnerWord
+        t
+          <.> : ChangeToChar
+        $ : ChangeToLineEnd
+        c : ChangeLine
+      C : ChangeToLineEnd
+      <C-r> : Redo
+    j : MotionDown
+    <Right> : MotionRight
+    <Down> : MotionDown
+    l : MotionRight
+    k : MotionUp
+    u : Undo
+    <Up> : MotionUp
+    y
+      y : YankLine
+    <Left> : MotionLeft
+    <Backspace> : MotionLeft
+    <C-f> : MotionPageForward
+    <Del> : Delete
+    g
+      E : MotionBackEndWORD
+      e : MotionBackEndWord
+      g : MotionGotoBeginning
+    <PageDown> : MotionPageForward
+    <C-b> : MotionPageBackward
+    F
+      <.> : FindBackwards
+    <PageUp> : MotionPageBackward
+    <C-d> : MotionHalfPageForward
+    e : MotionEndWord
+    <C-u> : MotionHalfPageBackward
+    <Escape> : NormalMode
+    G : MotionGotoLine
+    <C-z> : Undo
+    d
+      <D>
+        w : DeleteWord
+        d : DeleteLine
+      W : DeleteWORD
+      w : DeleteWord
+      i
+        W : DeleteInnerWORD
+        w : DeleteInnerWord
+      a
+        W : DeleteAWORD
+        w : DeleteAWord
+      t
+        <.> : DeleteToChar
+      d : DeleteLine
+      $ : DeleteToLineEnd
+    $ : MotionLineEnd
+    ^ : MotionLineFirstChar
+    w : MotionWord
+    b : MotionBackWord
+    W : MotionWORD
+    B : MotionBackWORD
+    E : MotionEndWORD
+    f
+      <.> : Find
+    ; : FindNext
+    n : MotionNextSearch
+    N : MotionPreviousSearch
+    v : VisualMode
+    V : VisualLineMode
+    Y : YankLine
+    <Return> : MotionNextFirstChar
+    r
+      <.> : Replace
+    i : InsertMode
+    S : SubstituteLine
+    s : Substitute
+    A : AppendToLine
+    a : Append
+    I : InsertAtFirstChar
+    P : PasteBefore
+    x : Delete
+    J : JoinLines
+    o : OpenLineBelow
+    O : OpenLineAbove
+    D : DeleteToLineEnd
+    c
+      W : ChangeWORD
+      w : ChangeWord
+      a
+        W : ChangeAWORD
+        w : ChangeAWord
+      i
+        W : ChangeInnerWORD
+        w : ChangeInnerWord
+      t
+        <.> : ChangeToChar
+      $ : ChangeToLineEnd
+      c : ChangeLine
+    C : ChangeToLineEnd
+    <C-r> : Redo
+  p : PasteAfter
+  0 : MotionLineBegin
+  <R>
+    j : MotionDown
+    <Right> : MotionRight
+    <Down> : MotionDown
+    l : MotionRight
+    k : MotionUp
+    u : Undo
+    <Up> : MotionUp
+    h : MotionLeft
+    y
+      y : YankLine
+    <Left> : MotionLeft
+    <Backspace> : MotionLeft
+    <C-f> : MotionPageForward
+    <Del> : Delete
+    g
+      E : MotionBackEndWORD
+      e : MotionBackEndWord
+      g : MotionGotoBeginning
+    <PageDown> : MotionPageForward
+    <C-b> : MotionPageBackward
+    F
+      <.> : FindBackwards
+    <PageUp> : MotionPageBackward
+    <C-d> : MotionHalfPageForward
+    e : MotionEndWord
+    <C-u> : MotionHalfPageBackward
+    <Escape> : NormalMode
+    G : MotionGotoLine
+    <C-z> : Undo
+    d
+      <D>
+        w : DeleteWord
+        d : DeleteLine
+      W : DeleteWORD
+      w : DeleteWord
+      i
+        W : DeleteInnerWORD
+        w : DeleteInnerWord
+      a
+        W : DeleteAWORD
+        w : DeleteAWord
+      t
+        <.> : DeleteToChar
+      d : DeleteLine
+      $ : DeleteToLineEnd
+    $ : MotionLineEnd
+    ^ : MotionLineFirstChar
+    w : MotionWord
+    b : MotionBackWord
+    W : MotionWORD
+    B : MotionBackWORD
+    E : MotionEndWORD
+    f
+      <.> : Find
+    ; : FindNext
+    n : MotionNextSearch
+    N : MotionPreviousSearch
+    v : VisualMode
+    V : VisualLineMode
+    Y : YankLine
+    <Return> : MotionNextFirstChar
+    r
+      <.> : Replace
+    i : InsertMode
+    S : SubstituteLine
+    s : Substitute
+    A : AppendToLine
+    a : Append
+    I : InsertAtFirstChar
+    p : PasteAfter
+    P : PasteBefore
+    x : Delete
+    J : JoinLines
+    o : OpenLineBelow
+    O : OpenLineAbove
+    D : DeleteToLineEnd
+    c
+      W : ChangeWORD
+      w : ChangeWord
+      a
+        W : ChangeAWORD
+        w : ChangeAWord
+      i
+        W : ChangeInnerWORD
+        w : ChangeInnerWord
+      t
+        <.> : ChangeToChar
+      $ : ChangeToLineEnd
+      c : ChangeLine
+    C : ChangeToLineEnd
+    <C-r> : Redo
+  j : MotionDown
+  l : MotionRight
+  <Down> : MotionDown
+  <Up> : MotionUp
+  <C-j> : MotionDownSplit
+  <Right> : MotionRight
+  h : MotionLeft
+  <Backspace> : MotionLeft
+  <C-f> : MotionPageForward
+  <C-k> : MotionUpSplit
+  <PageDown> : MotionPageForward
+  g
+    E : MotionBackEndWORD
+    e : MotionBackEndWord
+    g : MotionGotoBeginning
+  <C-b> : MotionPageBackward
+  F
+    <.> : FindBackwards
+  <PageUp> : MotionPageBackward
+  e : MotionEndWord
+  <C-u> : MotionHalfPageBackward
+  <Escape> : NormalMode
+  G : MotionGotoLine
+  $ : MotionLineEnd
+  ^ : MotionLineFirstChar
+  w : MotionWord
+  b : MotionBackWord
+  W : MotionWORD
+  B : MotionBackWORD
+  E : MotionEndWORD
+  N : MotionPreviousSearch
+  <C-h> : MotionLeftSplit
+  ; : FindNext
+  n : MotionNextSearch
+  v : VisualMode
+  <F8> : MotionNextMarker
+  Y : YankLine
+  <Return> : MotionNextFirstChar
+  r
+    <.> : Replace
+  i : InsertMode
+  S : SubstituteLine
+  s : Substitute
+  A : AppendToLine
+  a : Append
+  I : InsertAtFirstChar
+  P : PasteBefore
+  x : Delete
+  <Del> : Delete
+  J : JoinLines
+  o : OpenLineBelow
+  O : OpenLineAbove
+  d
+    <D>
+      w : DeleteWord
+      d : DeleteLine
+    W : DeleteWORD
+    w : DeleteWord
+    i
+      W : DeleteInnerWORD
+      w : DeleteInnerWord
+    a
+      W : DeleteAWORD
+      w : DeleteAWord
+    t
+      <.> : DeleteToChar
+    d : DeleteLine
+    $ : DeleteToLineEnd
+  D : DeleteToLineEnd
+  c
+    W : ChangeWORD
+    w : ChangeWord
+    a
+      W : ChangeAWORD
+      w : ChangeAWord
+    i
+      W : ChangeInnerWORD
+      w : ChangeInnerWord
+    t
+      <.> : ChangeToChar
+    $ : ChangeToLineEnd
+    c : ChangeLine
+  C : ChangeToLineEnd
+  <C-r> : Redo
+  <C-z> : Undo
+  u : Undo
+Insert Maps:
 
-hjkl Motions 
+  <C-p> : QuickSearch
+  j
+    k : NormalMode
+  <C-,> : QuickSearch
+  <Right> : MotionRight
+  <Down> : MotionDown
+  <Up> : MotionUp
+  <Tab> : InsertTab
+  <Left> : MotionLeft
+  <Escape> : NormalMode
+  <Backspace> : Backspace
+  <Return> : InsertCarriageReturn
+Visual Maps:
 
-. dot command
-
-TAB
-
-w,W,e,E,ge,gE,b,B Word motions
-
-u,CTRL+r  Undo, Redo
-
-i,I,a,A Insert mode (pending undo/redo fix)
-
-DELETE/BACKSPACE in insert and normal mode; match vim
-
-Command status bar
-
-Arrow keys
-
-'$'
-
-'jk' to insert mode 
-
-gg Jump to end
-
-G Jump to beginning
-
-'J' join
-
-D
-
-dd,d$,x  Delete line, to end of line, chars
-
-'v' + 'x'/'d'
-
-'y'
-
-'p'/'P'
-
-a-z&a-Z, 0->9, _ " registers
-
-'$'
-
-'yy'
-
-cc
-
-c$  Change to end of line
-
-C
-
-S, s, with visual mode
-
-^
-
-'O', 'o'
-
-'V' (linewise v)
-
-Y, D, linewise yank/paste
-
-d[a]<count>w/e  Delete words
-
-di})]"'
-
-c[a]<count>w/e  Change word
-
-ci})]"'
-
-TODO:
-% Jump
-
-f (find) / next, previous
-
-visual-repeat (dot command should use last visual selection range)
-
+  <D>
+    h : MotionLeft
+    p : PasteAfter
+    <R>
+      j : MotionDown
+      <Right> : MotionRight
+      <Down> : MotionDown
+      l : MotionRight
+      k : MotionUp
+      <Up> : MotionUp
+      h : MotionLeft
+      y : Yank
+      <Left> : MotionLeft
+      <Backspace> : MotionLeft
+      <C-f> : MotionPageForward
+      <Del> : Delete
+      g
+        E : MotionBackEndWORD
+        e : MotionBackEndWord
+        g : MotionGotoBeginning
+      <PageDown> : MotionPageForward
+      <C-b> : MotionPageBackward
+      <PageUp> : MotionPageBackward
+      : : ExMode
+      <C-d> : MotionHalfPageForward
+      e : MotionEndWord
+      <C-u> : MotionHalfPageBackward
+      <Escape> : NormalMode
+      G : MotionGotoLine
+      d : VisualDelete
+      $ : MotionLineEnd
+      ^ : MotionLineFirstChar
+      w : MotionWord
+      b : MotionBackWord
+      W : MotionWORD
+      B : MotionBackWORD
+      E : MotionEndWORD
+      Y : YankLine
+      a
+        w : VisualSelectAWord
+        W : VisualSelectAWORD
+      i
+        w : VisualSelectInnerWord
+        W : VisualSelectInnerWORD
+      r
+        <.> : Replace
+      / : ExMode
+      ? : ExMode
+      p : PasteAfter
+      P : PasteBefore
+      x : Delete
+      c : VisualChange
+      s : VisualSubstitute
+      J : JoinLines
+      C : ChangeLine
+    j : MotionDown
+    <Right> : MotionRight
+    <Down> : MotionDown
+    l : MotionRight
+    k : MotionUp
+    <Up> : MotionUp
+    y : Yank
+    <Left> : MotionLeft
+    <Backspace> : MotionLeft
+    <C-f> : MotionPageForward
+    <Del> : Delete
+    g
+      E : MotionBackEndWORD
+      e : MotionBackEndWord
+      g : MotionGotoBeginning
+    <PageDown> : MotionPageForward
+    <C-b> : MotionPageBackward
+    <PageUp> : MotionPageBackward
+    : : ExMode
+    <C-d> : MotionHalfPageForward
+    e : MotionEndWord
+    <C-u> : MotionHalfPageBackward
+    <Escape> : NormalMode
+    G : MotionGotoLine
+    d : VisualDelete
+    $ : MotionLineEnd
+    ^ : MotionLineFirstChar
+    w : MotionWord
+    b : MotionBackWord
+    W : MotionWORD
+    B : MotionBackWORD
+    E : MotionEndWORD
+    Y : YankLine
+    a
+      w : VisualSelectAWord
+      W : VisualSelectAWORD
+    i
+      w : VisualSelectInnerWord
+      W : VisualSelectInnerWORD
+    r
+      <.> : Replace
+    / : ExMode
+    ? : ExMode
+    P : PasteBefore
+    x : Delete
+    c : VisualChange
+    s : VisualSubstitute
+    J : JoinLines
+    C : ChangeLine
+  p : PasteAfter
+  0 : MotionLineBegin
+  <R>
+    j : MotionDown
+    <Right> : MotionRight
+    <Down> : MotionDown
+    l : MotionRight
+    k : MotionUp
+    <Up> : MotionUp
+    h : MotionLeft
+    y : Yank
+    <Left> : MotionLeft
+    <Backspace> : MotionLeft
+    <C-f> : MotionPageForward
+    <Del> : Delete
+    g
+      E : MotionBackEndWORD
+      e : MotionBackEndWord
+      g : MotionGotoBeginning
+    <PageDown> : MotionPageForward
+    <C-b> : MotionPageBackward
+    <PageUp> : MotionPageBackward
+    : : ExMode
+    <C-d> : MotionHalfPageForward
+    e : MotionEndWord
+    <C-u> : MotionHalfPageBackward
+    <Escape> : NormalMode
+    G : MotionGotoLine
+    d : VisualDelete
+    $ : MotionLineEnd
+    ^ : MotionLineFirstChar
+    w : MotionWord
+    b : MotionBackWord
+    W : MotionWORD
+    B : MotionBackWORD
+    E : MotionEndWORD
+    Y : YankLine
+    a
+      w : VisualSelectAWord
+      W : VisualSelectAWORD
+    i
+      w : VisualSelectInnerWord
+      W : VisualSelectInnerWORD
+    r
+      <.> : Replace
+    / : ExMode
+    ? : ExMode
+    p : PasteAfter
+    P : PasteBefore
+    x : Delete
+    c : VisualChange
+    s : VisualSubstitute
+    J : JoinLines
+    C : ChangeLine
+  j : MotionDown
+  <C-j> : MotionDownSplit
+  <Right> : MotionRight
+  <Down> : MotionDown
+  l : MotionRight
+  k : MotionUp
+  <Up> : MotionUp
+  h : MotionLeft
+  y : Yank
+  <Left> : MotionLeft
+  <Backspace> : MotionLeft
+  <C-f> : MotionPageForward
+  <Del> : Delete
+  <C-k> : MotionUpSplit
+  g
+    E : MotionBackEndWORD
+    e : MotionBackEndWord
+    g : MotionGotoBeginning
+  <PageDown> : MotionPageForward
+  <C-b> : MotionPageBackward
+  <PageUp> : MotionPageBackward
+  : : ExMode
+  <C-d> : MotionHalfPageForward
+  e : MotionEndWord
+  <C-u> : MotionHalfPageBackward
+  <Escape> : NormalMode
+  G : MotionGotoLine
+  d : VisualDelete
+  $ : MotionLineEnd
+  ^ : MotionLineFirstChar
+  w : MotionWord
+  b : MotionBackWord
+  W : MotionWORD
+  B : MotionBackWORD
+  E : MotionEndWORD
+  <C-l> : MotionRightSplit
+  <C-h> : MotionLeftSplit
+  Y : YankLine
+  a
+    w : VisualSelectAWord
+    W : VisualSelectAWORD
+  i
+    w : VisualSelectInnerWord
+    W : VisualSelectInnerWORD
+  r
+    <.> : Replace
+  / : ExMode
+  ? : ExMode
+  P : PasteBefore
+  x : Delete
+  c : VisualChange
+  s : VisualSubstitute
+  J : JoinLines
+  C : ChangeLine
