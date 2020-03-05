@@ -1,3 +1,5 @@
+Below is the output from the :map command in Zep.  Keyboard mappings are designed to be easily extensible, and are defined in mode_vim.cpp for the vim mode.  This list may go out of date, as mappings are often improved/tweaked.  It's best just to run :map and look through the output for yourself.
+
 ```
 --- Mappings ---
 Normal Maps:
