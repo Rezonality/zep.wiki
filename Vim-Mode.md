@@ -40,7 +40,6 @@ Normal Maps:
       y
         y : YankLine
       <Left> : MotionLeft
-      <Backspace> : MotionLeft
       <C-f> : MotionPageForward
       <Del> : Delete
       g
@@ -53,6 +52,7 @@ Normal Maps:
         <.> : FindBackwards
       <PageUp> : MotionPageBackward
       <C-d> : MotionHalfPageForward
+      % : FindNextDelimiter
       e : MotionEndWord
       <C-u> : MotionHalfPageBackward
       <Escape> : NormalMode
@@ -75,6 +75,8 @@ Normal Maps:
         d : DeleteLine
         $ : DeleteToLineEnd
       $ : MotionLineEnd
+      s : Substitute
+      <End> : MotionLineEnd
       ^ : MotionLineFirstChar
       w : MotionWord
       b : MotionBackWord
@@ -94,7 +96,6 @@ Normal Maps:
         <.> : Replace
       i : InsertMode
       S : SubstituteLine
-      s : Substitute
       A : AppendToLine
       a : Append
       I : InsertAtFirstChar
@@ -130,7 +131,6 @@ Normal Maps:
     y
       y : YankLine
     <Left> : MotionLeft
-    <Backspace> : MotionLeft
     <C-f> : MotionPageForward
     <Del> : Delete
     g
@@ -143,6 +143,7 @@ Normal Maps:
       <.> : FindBackwards
     <PageUp> : MotionPageBackward
     <C-d> : MotionHalfPageForward
+    % : FindNextDelimiter
     e : MotionEndWord
     <C-u> : MotionHalfPageBackward
     <Escape> : NormalMode
@@ -165,6 +166,8 @@ Normal Maps:
       d : DeleteLine
       $ : DeleteToLineEnd
     $ : MotionLineEnd
+    s : Substitute
+    <End> : MotionLineEnd
     ^ : MotionLineFirstChar
     w : MotionWord
     b : MotionBackWord
@@ -184,7 +187,6 @@ Normal Maps:
       <.> : Replace
     i : InsertMode
     S : SubstituteLine
-    s : Substitute
     A : AppendToLine
     a : Append
     I : InsertAtFirstChar
@@ -223,7 +225,6 @@ Normal Maps:
     y
       y : YankLine
     <Left> : MotionLeft
-    <Backspace> : MotionLeft
     <C-f> : MotionPageForward
     <Del> : Delete
     g
@@ -236,6 +237,7 @@ Normal Maps:
       <.> : FindBackwards
     <PageUp> : MotionPageBackward
     <C-d> : MotionHalfPageForward
+    % : FindNextDelimiter
     e : MotionEndWord
     <C-u> : MotionHalfPageBackward
     <Escape> : NormalMode
@@ -258,6 +260,8 @@ Normal Maps:
       d : DeleteLine
       $ : DeleteToLineEnd
     $ : MotionLineEnd
+    s : Substitute
+    <End> : MotionLineEnd
     ^ : MotionLineFirstChar
     w : MotionWord
     b : MotionBackWord
@@ -277,7 +281,6 @@ Normal Maps:
       <.> : Replace
     i : InsertMode
     S : SubstituteLine
-    s : Substitute
     A : AppendToLine
     a : Append
     I : InsertAtFirstChar
@@ -310,7 +313,6 @@ Normal Maps:
   <C-j> : MotionDownSplit
   <Right> : MotionRight
   h : MotionLeft
-  <Backspace> : MotionLeft
   <C-f> : MotionPageForward
   <C-k> : MotionUpSplit
   <PageDown> : MotionPageForward
@@ -322,12 +324,16 @@ Normal Maps:
   F
     <.> : FindBackwards
   <PageUp> : MotionPageBackward
+  % : FindNextDelimiter
   e : MotionEndWord
   <C-u> : MotionHalfPageBackward
   <Escape> : NormalMode
   G : MotionGotoLine
   $ : MotionLineEnd
+  s : Substitute
+  <End> : MotionLineEnd
   ^ : MotionLineFirstChar
+  <Home> : MotionLineBegin
   w : MotionWord
   b : MotionBackWord
   W : MotionWORD
@@ -345,7 +351,6 @@ Normal Maps:
     <.> : Replace
   i : InsertMode
   S : SubstituteLine
-  s : Substitute
   A : AppendToLine
   a : Append
   I : InsertAtFirstChar
@@ -389,19 +394,23 @@ Normal Maps:
   <C-r> : Redo
   <C-z> : Undo
   u : Undo
+  <Backspace> : MotionStandardLeft
 Insert Maps:
 
   <C-p> : QuickSearch
-  j
-    k : NormalMode
   <C-,> : QuickSearch
   <Right> : MotionRight
   <Down> : MotionDown
   <Up> : MotionUp
   <Tab> : InsertTab
   <Left> : MotionLeft
+  <Home> : MotionLineBegin
+  <End> : MotionLineBeyondEnd
+  j
+    k : NormalMode
   <Escape> : NormalMode
   <Backspace> : Backspace
+  <Del> : Delete
   <Return> : InsertCarriageReturn
 Visual Maps:
 
@@ -414,11 +423,11 @@ Visual Maps:
       <Down> : MotionDown
       l : MotionRight
       k : MotionUp
+      u : Undo
       <Up> : MotionUp
       h : MotionLeft
       y : Yank
       <Left> : MotionLeft
-      <Backspace> : MotionLeft
       <C-f> : MotionPageForward
       <Del> : Delete
       g
@@ -434,8 +443,11 @@ Visual Maps:
       <C-u> : MotionHalfPageBackward
       <Escape> : NormalMode
       G : MotionGotoLine
+      <C-z> : Undo
       d : VisualDelete
       $ : MotionLineEnd
+      s : VisualSubstitute
+      <End> : MotionLineEnd
       ^ : MotionLineFirstChar
       w : MotionWord
       b : MotionBackWord
@@ -457,18 +469,18 @@ Visual Maps:
       P : PasteBefore
       x : Delete
       c : VisualChange
-      s : VisualSubstitute
       J : JoinLines
       C : ChangeLine
+      <C-r> : Redo
     j : MotionDown
     <Right> : MotionRight
     <Down> : MotionDown
     l : MotionRight
     k : MotionUp
+    u : Undo
     <Up> : MotionUp
     y : Yank
     <Left> : MotionLeft
-    <Backspace> : MotionLeft
     <C-f> : MotionPageForward
     <Del> : Delete
     g
@@ -484,8 +496,11 @@ Visual Maps:
     <C-u> : MotionHalfPageBackward
     <Escape> : NormalMode
     G : MotionGotoLine
+    <C-z> : Undo
     d : VisualDelete
     $ : MotionLineEnd
+    s : VisualSubstitute
+    <End> : MotionLineEnd
     ^ : MotionLineFirstChar
     w : MotionWord
     b : MotionBackWord
@@ -506,9 +521,9 @@ Visual Maps:
     P : PasteBefore
     x : Delete
     c : VisualChange
-    s : VisualSubstitute
     J : JoinLines
     C : ChangeLine
+    <C-r> : Redo
   p : PasteAfter
   0 : MotionLineBegin
   <R>
@@ -517,11 +532,11 @@ Visual Maps:
     <Down> : MotionDown
     l : MotionRight
     k : MotionUp
+    u : Undo
     <Up> : MotionUp
     h : MotionLeft
     y : Yank
     <Left> : MotionLeft
-    <Backspace> : MotionLeft
     <C-f> : MotionPageForward
     <Del> : Delete
     g
@@ -537,8 +552,11 @@ Visual Maps:
     <C-u> : MotionHalfPageBackward
     <Escape> : NormalMode
     G : MotionGotoLine
+    <C-z> : Undo
     d : VisualDelete
     $ : MotionLineEnd
+    s : VisualSubstitute
+    <End> : MotionLineEnd
     ^ : MotionLineFirstChar
     w : MotionWord
     b : MotionBackWord
@@ -560,20 +578,20 @@ Visual Maps:
     P : PasteBefore
     x : Delete
     c : VisualChange
-    s : VisualSubstitute
     J : JoinLines
     C : ChangeLine
+    <C-r> : Redo
   j : MotionDown
   <C-j> : MotionDownSplit
   <Right> : MotionRight
   <Down> : MotionDown
   l : MotionRight
   k : MotionUp
+  u : Undo
   <Up> : MotionUp
   h : MotionLeft
   y : Yank
   <Left> : MotionLeft
-  <Backspace> : MotionLeft
   <C-f> : MotionPageForward
   <Del> : Delete
   <C-k> : MotionUpSplit
@@ -590,9 +608,14 @@ Visual Maps:
   <C-u> : MotionHalfPageBackward
   <Escape> : NormalMode
   G : MotionGotoLine
+  <C-z> : Undo
   d : VisualDelete
   $ : MotionLineEnd
+  s : VisualSubstitute
+  <End> : MotionLineEnd
   ^ : MotionLineFirstChar
+  C : ChangeLine
+  <Home> : MotionLineBegin
   w : MotionWord
   b : MotionBackWord
   W : MotionWORD
@@ -614,7 +637,7 @@ Visual Maps:
   P : PasteBefore
   x : Delete
   c : VisualChange
-  s : VisualSubstitute
   J : JoinLines
-  C : ChangeLine
+  <C-r> : Redo
+
 ```
